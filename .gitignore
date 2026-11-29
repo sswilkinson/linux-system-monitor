@@ -17,5 +17,6 @@ compile_commands.json
 *.out
 
 # IDE and editor files
-.vscode/
+.vscode/*
+!.vscode/launch.json
 .idea/
