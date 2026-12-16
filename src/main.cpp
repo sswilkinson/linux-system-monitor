@@ -35,6 +35,8 @@ void print_memory_info(const MemoryInfo& memory)
 
 int main()
 {
+    // std::cout << std::unitbuf;  // Shameful CLion-specific line to show print messages while debugging. Keep it commented out on the repo
+
     std::cout << "Linux System Monitor starting...\n";
 
     const ReadResult result = read_meminfo("/proc/meminfo");
