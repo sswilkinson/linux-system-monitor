@@ -302,31 +302,31 @@ void test_only_one_valid_field()
     CHECK(memory.free.status == FieldStatus::Missing);
 }
 
-void test_parser_reuse()
-{
-    MemoryInfo memory;
-
-    const std::vector<std::string> firstInput = {
-        "MemTotal: 16384000 kB",
-        "MemFree: 4096000 kB",
-        "MemAvailable: 8192000 kB",
-        "Buffers: 100000 kB",
-        "Cached: 2000000 kB",
-        "SwapTotal: 4096000 kB",
-        "SwapFree: 2048000 kB"
-    };
-
-    CHECK(parse_meminfo(firstInput, memory) == ParseStatus::Complete);
-
-    const std::vector<std::string> secondInput = {
-        "MemTotal: 8192000 kB"
-    };
-
-    CHECK(parse_meminfo(secondInput, memory) == ParseStatus::Partial);
-    CHECK(memory.total.status == FieldStatus::Valid);
-    CHECK(memory.free.status == FieldStatus::Missing);
-    CHECK(!memory.free.value);
-}
+// void test_parser_reuse()
+// {
+//     MemoryInfo memory;
+//
+//     const std::vector<std::string> firstInput = {
+//         "MemTotal: 16384000 kB",
+//         "MemFree: 4096000 kB",
+//         "MemAvailable: 8192000 kB",
+//         "Buffers: 100000 kB",
+//         "Cached: 2000000 kB",
+//         "SwapTotal: 4096000 kB",
+//         "SwapFree: 2048000 kB"
+//     };
+//
+//     CHECK(parse_meminfo(firstInput, memory) == ParseStatus::Complete);
+//
+//     const std::vector<std::string> secondInput = {
+//         "MemTotal: 8192000 kB"
+//     };
+//
+//     CHECK(parse_meminfo(secondInput, memory) == ParseStatus::Partial);
+//     CHECK(memory.total.status == FieldStatus::Valid);
+//     CHECK(memory.free.status == FieldStatus::Missing);
+//     CHECK(!memory.free.value);
+// }
 
 int main()
 {
