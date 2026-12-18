@@ -47,11 +47,5 @@ int main()
     CHECK(!missing.success);
     CHECK(missing.lines.empty());
 
-    // Actual system integration test.
-    const ReadResult system = read_meminfo("/proc/meminfo");
-
-    CHECK(system.success);
-    CHECK(!system.lines.empty());
-
     fs::remove_all(directory);
 }

@@ -68,3 +68,12 @@ add_executable(file_reader_tests
 target_link_libraries(file_reader_tests PRIVATE memory_info)
 
 add_test(NAME file_reader_tests COMMAND file_reader_tests)
+
+# /proc/meminfo Integration tests
+add_executable(proc_meminfo_integration_tests
+    tests/proc_meminfo_integration_tests.cpp
+)
+
+target_link_libraries(proc_meminfo_integration_tests PRIVATE memory_info)
+
+add_test(NAME proc_meminfo_integration_tests COMMAND proc_meminfo_integration_tests)
